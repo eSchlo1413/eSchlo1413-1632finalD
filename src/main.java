@@ -20,12 +20,78 @@ public class main
         y.get(vertice);
     }
 
-    static int getMinBox(int vertice, ArrayList<Integer> x, ArrayList<Integer> y)
+    //More complex rotation of shape to hug 4 sides of the package
+    static double getMaxBox(int vertice, ArrayList<Integer> x, ArrayList<Integer> y)
     {
-        int xMin = x.get(0);
-        int xMax = x.get(0);
-        int yMin = y.get(0);
-        int yMax = y.get(0);
+        double maxArea = 0;
+
+        //Rotate our coords to get the same shape but at a diffrent angle, hopefully find a higher limit
+        for(double angle =0; angle < 180; angle +=.1)
+        {
+
+            double rads = Math.toRadians(angle);
+
+            ArrayList<Double> roteX = new ArrayList<>();
+            ArrayList<Double> roteY = new ArrayList<>();
+
+            //Grab the current coords to compare to rotated ones
+            for (int i = 0; i < vertice; i++)
+            {
+                double prevX = x.get(i);
+                double prevY = y.get(i);
+
+                //Stores barely rotated coord going in both directions
+                double nextX = prevX * Math.cos(rads) + prevY * Math.sin(rads);
+                double nextY = prevX * Math.sin(rads)  + prevY * Math.cos(rads);
+                roteX.add(nextX);
+                roteY.add(nextY);
+            }
+
+            double xMin = roteX.get(0);
+            double xMax = roteX.get(0);
+            double yMin = roteY.get(0);
+            double yMax = roteY.get(0);
+
+            for(int i = 0; i < vertice; i++)
+            {
+                if(roteX.get(i) < xMin)
+                {
+                    xMin = roteX.get(i);
+                }
+                if (roteX.get(i) > xMax)
+                {
+                    xMax = roteX.get(i);
+                }
+                if(roteY.get(i) < yMin)
+                {
+                    yMin = roteY.get(i);
+                }
+                if (roteY.get(i) > yMax)
+                {
+                    yMax = roteY.get(i);
+                }
+            }
+
+            double max = (xMax - xMin) * (yMax - yMin);
+
+            if(max > maxArea)
+            {
+                //new max
+                maxArea = max;
+            }
+
+        }
+
+        return maxArea;
+
+    }
+    //Gets the min box area through max and min x/y coords indiviually
+    static double getMinBox(int vertice, ArrayList<Integer> x, ArrayList<Integer> y)
+    {
+        double xMin = x.get(0);
+        double xMax = x.get(0);
+        double yMin = y.get(0);
+        double yMax = y.get(0);
 
         for(int i = 1; i < vertice; i++)
         {
@@ -33,7 +99,7 @@ public class main
             {
                 xMin = x.get(i);
             }
-            else if (x.get(i) > xMax)
+            if (x.get(i) > xMax)
             {
                 xMax = x.get(i);
             }
@@ -41,13 +107,13 @@ public class main
             {
                 yMin = y.get(i);
             }
-            else if (y.get(i) > yMax)
+            if (y.get(i) > yMax)
             {
                 yMax = y.get(i);
             }
         }
 
-        int min = (xMax - xMin) * (yMax - yMin);
+        double min = (xMax - xMin) * (yMax - yMin);
         return min;
     }
 
@@ -94,14 +160,18 @@ public class main
                         break;
                     }
                     System.out.println("Gift " + count);
-                    System.out.println("Vertices: " + vertsOne);
-                    System.out.println("X's: " + x);
-                    System.out.println("Y's: " + y);
+                    //System.out.println("Vertices: " + vertsOne);
+                    //System.out.println("X's: " + x);
+                    //System.out.println("Y's: " + y);
                     //Testing
                     //getCoords(3, x, y);
-
-                    int curMin = getMinBox(vertsTwo, x, y);
-                    System.out.println("Minimum area = " + curMin);
+                    double curMin = getMinBox(vertsTwo, x, y);
+                    double curMax = getMaxBox(vertsTwo, x, y);
+                    System.out.print("Minimum area = ");
+                    System.out.printf("%.3f%n", + curMin);
+                    System.out.print("Maximum area = ");
+                    System.out.printf("%.3f%n", + curMax);
+                    System.out.println("");
                     count++;
                 }
 
