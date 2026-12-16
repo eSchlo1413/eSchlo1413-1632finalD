@@ -188,12 +188,15 @@ public class main
             System.out.println("Enter the number of vertices that make the gift");
             int verts = getChoice.nextInt();
 
-            ArrayList<Integer> x = new ArrayList<>();
-            ArrayList<Integer> y = new ArrayList<>();
 
-            if (verts <= 100 && verts >= 3) {
-                while (verts >= 3) {
-                    System.out.println("Enter coordinates of point " + verts);
+
+            if (verts <= 100 && verts >= 3)
+            {
+                ArrayList<Integer> x = new ArrayList<>();
+                ArrayList<Integer> y = new ArrayList<>();
+                for (int i = 0; i < verts; i++)
+                {
+                    System.out.println("Enter coordinates of point " + (i + 1));
 
                     //Sets and adds coord to array list
                     int xCoord = getChoice.nextInt();
@@ -201,9 +204,20 @@ public class main
                     x.add(xCoord);
                     y.add(yCoord);
 
-                    verts--;
                 }
-            } else {
+
+                double curMin = getMinBox(verts, x, y);
+                double curMax = getMaxBox(verts, x, y);
+                System.out.print("Minimum area = ");
+                System.out.printf("%.3f%n", + curMin);
+                System.out.print("Maximum area = ");
+                System.out.printf("%.3f%n", + curMax);
+                System.out.println("");
+
+
+            }
+            else
+            {
                 System.out.println("Invalid choice");
             }
         }
