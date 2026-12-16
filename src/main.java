@@ -88,6 +88,32 @@ public class main
     //Gets the min box area through max and min x/y coords indiviually
     static double getMinBox(int vertice, ArrayList<Integer> x, ArrayList<Integer> y)
     {
+        //This area will be replaced by a smaller one
+        double minArea = 100000000;
+        double min = 0;
+
+        //Rotate our coords to get the same shape but at a diffrent angle, hopefully find a higher limit
+        for(double angle =0; angle < 180; angle +=.1) {
+
+            double rads = Math.toRadians(angle);
+
+            ArrayList<Double> roteX = new ArrayList<>();
+            ArrayList<Double> roteY = new ArrayList<>();
+
+            //Grab the current coords to compare to rotated ones
+            for (int i = 0; i < vertice; i++) {
+                double prevX = x.get(i);
+                double prevY = y.get(i);
+
+                //Stores barely rotated coord going in both directions
+                double nextX = prevX * Math.cos(rads) + prevY * Math.sin(rads);
+                double nextY = prevX * Math.sin(rads) + prevY * Math.cos(rads);
+                roteX.add(nextX);
+                roteY.add(nextY);
+            }
+
+        }
+
         double xMin = x.get(0);
         double xMax = x.get(0);
         double yMin = y.get(0);
@@ -111,9 +137,12 @@ public class main
             {
                 yMax = y.get(i);
             }
+            min = (xMax - xMin) * (yMax - yMin);
+            if(min < minArea)
+            {
+                minArea = min;
+            }
         }
-
-        double min = (xMax - xMin) * (yMax - yMin);
         return min;
     }
 
